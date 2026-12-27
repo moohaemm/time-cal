@@ -13,29 +13,47 @@
       <header class="page-header">
         <p class="eyebrow">TIME CALCULATOR</p>
         <h1>นับเวลา</h1>
-        <p class="intro">ดูว่าเวลาที่เลือกผ่านมาแล้ว หรือเหลืออีกนานเท่าไร</p>
+        <p class="intro">คำนวณระยะเวลาระหว่างเวลาตั้งต้นและเวลาสิ้นสุด</p>
       </header>
 
       <section class="calculator" aria-labelledby="calculator-title">
         <div class="section-heading">
           <div>
             <p class="eyebrow">เลือกวันและเวลา</p>
-            <h2 id="calculator-title">ต้องการนับจากเวลาไหน?</h2>
+            <h2 id="calculator-title">ระบุช่วงเวลาที่ต้องการ</h2>
           </div>
           <span class="calendar-icon" aria-hidden="true">◷</span>
         </div>
 
         <form id="time-form">
-          <div class="fields">
-            <label class="field">
-              <span>วันที่</span>
-              <input id="target-date" name="date" type="date" required>
-            </label>
-            <label class="field">
-              <span>เวลา</span>
-              <input id="target-time" name="time" type="time" required>
-            </label>
-          </div>
+          <fieldset class="range-group">
+            <legend>เวลาเริ่มต้น</legend>
+            <div class="fields">
+              <label class="field">
+                <span>วัน / เดือน / ปี</span>
+                <input id="start-date" name="start-date" type="date" required>
+              </label>
+              <label class="field">
+                <span>เวลา</span>
+                <input id="start-time" name="start-time" type="time" required>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="range-group">
+            <legend>เวลาสิ้นสุด</legend>
+            <div class="fields">
+              <label class="field">
+                <span>วัน / เดือน / ปี</span>
+                <input id="end-date" name="end-date" type="date" required>
+              </label>
+              <label class="field">
+                <span>เวลา</span>
+                <input id="end-time" name="end-time" type="time" required>
+              </label>
+            </div>
+          </fieldset>
+
           <p class="timezone-note">คำนวณตามเขตเวลาท้องถิ่นของอุปกรณ์นี้</p>
           <button type="submit">คำนวณเวลา <span aria-hidden="true">→</span></button>
         </form>
@@ -45,7 +63,7 @@
         <div class="result-heading">
           <div>
             <p class="eyebrow">ผลการคำนวณ</p>
-            <h2 id="result-title">ระยะห่างจากเวลาปัจจุบัน</h2>
+            <h2 id="result-title">ระยะเวลาของช่วงที่เลือก</h2>
           </div>
           <span id="direction" class="direction" aria-live="polite">รอข้อมูล</span>
         </div>
@@ -67,14 +85,9 @@
           </div>
         </div>
 
-        <div class="current-time">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>เวลาปัจจุบัน</span>
-          <time id="current-time">—</time>
-        </div>
       </section>
 
-      <footer>นับเวลาได้ทั้งวันในอดีตและเวลาที่กำลังจะมาถึง</footer>
+      <footer>คำนวณระยะเวลาได้ทั้งช่วงในอดีตและช่วงที่จะถึงในอนาคต</footer>
     </main>
   </body>
 </html>

@@ -1,40 +1,36 @@
 const form = document.querySelector("#time-form");
-const dateInput = document.querySelector("#target-date");
-const timeInput = document.querySelector("#target-time");
+const startDateInput = document.querySelector("#start-date");
+const startTimeInput = document.querySelector("#start-time");
+const endDateInput = document.querySelector("#end-date");
+const endTimeInput = document.querySelector("#end-time");
 const daysOutput = document.querySelector("#days");
 const hoursOutput = document.querySelector("#hours");
 const minutesOutput = document.querySelector("#minutes");
 const directionOutput = document.querySelector("#direction");
 const messageOutput = document.querySelector("#message");
-const currentTimeOutput = document.querySelector("#current-time");
 
-const currentTimeFormatter = new Intl.DateTimeFormat("th-TH", {
-  dateStyle: "medium",
-  timeStyle: "medium",
-});
-
-function getTargetDate() {
+function getDate(dateInput, timeInput) {
   if (!dateInput.value || !timeInput.value) {
     return null;
   }
 
   const [year, month, day] = dateInput.value.split("-").map(Number);
   const [hour, minute] = timeInput.value.split(":").map(Number);
-  const target = new Date(0);
-  target.setFullYear(year, month - 1, day);
-  target.setHours(hour, minute, 0, 0);
+  const date = new Date(0);
+  date.setFullYear(year, month - 1, day);
+  date.setHours(hour, minute, 0, 0);
 
   if (
-    target.getFullYear() !== year ||
-    target.getMonth() !== month - 1 ||
-    target.getDate() !== day ||
-    target.getHours() !== hour ||
-    target.getMinutes() !== minute
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day ||
+    date.getHours() !== hour ||
+    date.getMinutes() !== minute
   ) {
     return null;
   }
 
-  return target;
+  return date;
 }
 
 function setEmptyResult() {
@@ -43,22 +39,34 @@ function setEmptyResult() {
   minutesOutput.textContent = "—";
   directionOutput.textContent = "รอข้อมูล";
   directionOutput.className = "direction";
-  messageOutput.textContent = "กรอกวันที่และเวลาเพื่อเริ่มนับ";
+  messageOutput.textContent = "กรอกเวลาตั้งต้นและเวลาสิ้นสุดเพื่อเริ่มคำนวณ";
 }
 
 function update() {
-  const now = new Date();
-  currentTimeOutput.dateTime = now.toISOString();
-  currentTimeOutput.textContent = currentTimeFormatter.format(now);
-
-  const target = getTargetDate();
-  if (!target) {
+  const start = getDate(startDateInput, startTimeInput);
+  const end = getDate(endDateInput, endTimeInput);
+  if (!start || !end) {
     setEmptyResult();
     return;
   }
 
-  const difference = target.getTime() - now.getTime();
-  const totalMinutes = Math.floor(Math.abs(difference) / 60_000);
+  if (end.getTime() < start.getTime()) {
+    daysOutput.textContent = "—";
+    hoursOutput.textContent = "—";
+    minutesOutput.textContent = "—";
+    directionOutput.textContent = "ช่วงเวลาไม่ถูกต้อง";
+    directionOutput.className = "direction";
+    messageOutput.textContent = "เวลาสิ้นสุดต้องไม่อยู่ก่อนเวลาเริ่มต้น";
+    endDateInput.setCustomValidity("เวลาสิ้นสุดต้องไม่อยู่ก่อนเวลาเริ่มต้น");
+    endTimeInput.setCustomValidity("เวลาสิ้นสุดต้องไม่อยู่ก่อนเวลาเริ่มต้น");
+    return;
+  }
+
+  endDateInput.setCustomValidity("");
+  endTimeInput.setCustomValidity("");
+
+  const difference = end.getTime() - start.getTime();
+  const totalMinutes = Math.floor(difference / 60_000);
   const days = Math.floor(totalMinutes / (24 * 60));
   const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
   const minutes = totalMinutes % 60;
@@ -66,22 +74,10 @@ function update() {
   daysOutput.textContent = String(days);
   hoursOutput.textContent = String(hours);
   minutesOutput.textContent = String(minutes);
-
-  if (difference > 0) {
-    directionOutput.textContent = "เวลาที่กำลังจะมาถึง";
-    directionOutput.className = "direction future";
-    messageOutput.textContent =
-      totalMinutes === 0 ? "เหลือเวลาไม่ถึง 1 นาที" : "เหลืออีก";
-  } else if (difference < 0) {
-    directionOutput.textContent = "เวลาที่ผ่านมาแล้ว";
-    directionOutput.className = "direction past";
-    messageOutput.textContent =
-      totalMinutes === 0 ? "ผ่านมาไม่ถึง 1 นาที" : "ผ่านมาแล้ว";
-  } else {
-    directionOutput.textContent = "เวลาปัจจุบัน";
-    directionOutput.className = "direction";
-    messageOutput.textContent = "ตรงกับเวลาปัจจุบันพอดี";
-  }
+  directionOutput.textContent = "คำนวณแล้ว";
+  directionOutput.className = "direction future";
+  messageOutput.textContent =
+    totalMinutes === 0 ? "ระยะเวลาเท่ากับ 0 นาที" : "ระยะเวลาระหว่างสองช่วง";
 }
 
 form.addEventListener("submit", (event) => {
@@ -94,8 +90,9 @@ form.addEventListener("submit", (event) => {
   update();
 });
 
-dateInput.addEventListener("input", update);
-timeInput.addEventListener("input", update);
+startDateInput.addEventListener("input", update);
+startTimeInput.addEventListener("input", update);
+endDateInput.addEventListener("input", update);
+endTimeInput.addEventListener("input", update);
 
 update();
-window.setInterval(update, 1_000);

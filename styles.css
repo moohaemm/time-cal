@@ -102,7 +102,19 @@ body {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 16px;
-  margin-top: 24px;
+}
+
+.range-group {
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.range-group legend {
+  margin-bottom: 10px;
+  color: #45536d;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .field {
