@@ -28,6 +28,7 @@
         <form id="time-form">
           <fieldset class="range-group">
             <legend>เวลาเริ่มต้น</legend>
+            <button type="button" class="btn-now" data-target="start">ใช้เวลาปัจจุบัน</button>
             <div class="fields">
               <label class="field">
                 <span>วัน / เดือน / ปี</span>
@@ -42,6 +43,7 @@
 
           <fieldset class="range-group">
             <legend>เวลาสิ้นสุด</legend>
+            <button type="button" class="btn-now" data-target="end">ใช้เวลาปัจจุบัน</button>
             <div class="fields">
               <label class="field">
                 <span>วัน / เดือน / ปี</span>
@@ -54,8 +56,21 @@
             </div>
           </fieldset>
 
-          <p class="timezone-note">คำนวณตามเขตเวลาท้องถิ่นของอุปกรณ์นี้</p>
-          <button type="submit">คำนวณเวลา <span aria-hidden="true">→</span></button>
+          <p class="timezone-note">
+            คำนวณตามเขตเวลา: <strong id="timezone-display">กำลังตรวจสอบ...</strong>
+          </p>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">
+              คำนวณเวลา <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" id="swap-btn" class="btn-secondary" title="สลับเวลาเริ่มต้นและสิ้นสุด">
+              ⇅ สลับ
+            </button>
+            <button type="reset" id="reset-btn" class="btn-secondary">
+              ล้างค่า
+            </button>
+          </div>
         </form>
       </section>
 
@@ -85,6 +100,9 @@
           </div>
         </div>
 
+        <p id="total-summary" class="total-summary" aria-live="polite">
+          รวมทั้งหมด: — ชั่วโมง (— นาที)
+        </p>
       </section>
 
       <footer>คำนวณระยะเวลาได้ทั้งช่วงในอดีตและช่วงที่จะถึงในอนาคต</footer>
